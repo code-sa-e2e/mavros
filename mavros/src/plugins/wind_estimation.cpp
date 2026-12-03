@@ -102,9 +102,9 @@ private:
     // fill available covariance elements
     ftf::EigenMapCovariance6d cov_map(twist_cov.twist.covariance.data());
     cov_map.setZero();
-    // NOTE: this is a summed covariance for both x and y horizontal wind components
-    cov_map(0, 0) = wind.var_horiz;
-    cov_map(2, 2) = wind.var_vert;
+    // MAVLink gives var_horiz/var_vert as one standard deviation (m/s); a covariance is a variance.
+    cov_map(0, 0) = wind.var_horiz * wind.var_horiz;
+    cov_map(2, 2) = wind.var_vert * wind.var_vert;
 
     wind_pub->publish(twist_cov);
   }
